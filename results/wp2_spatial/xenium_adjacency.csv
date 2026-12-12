@@ -1,0 +1,5 @@
+sample,group,n_cells,n_receiver,n_sender,n_epi_other,n_immune,recv_sender_z,recv_sender_p,epi_sender_z,epi_sender_p,recv_minus_epi_z,recv_sendfrac,epi_sendfrac,interface_dir,interface_U_p,recv_immune_z
+VUHD095,Control,12261,117,1845,5728,1335,-6.18,1.0,-14.85,1.0,8.67,0.086,0.129,recv<epi,0.000352,-8.63
+VUHD038,Control,6600,7,1657,2604,468,-0.46,0.7173,-8.4,1.0,7.94,0.229,0.227,recv>epi,0.851,-0.4
+VUILD142MA,Disease,13277,268,3415,5624,880,-7.14,1.0,-15.77,1.0,8.63,0.199,0.228,recv<epi,0.0112,-0.64
+VUILD141MA,Disease,44382,1616,7266,21336,4809,-31.37,1.0,-72.44,1.0,41.07,0.074,0.109,recv<epi,2.76e-17,-33.27

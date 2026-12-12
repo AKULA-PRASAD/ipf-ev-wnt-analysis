@@ -1,0 +1,128 @@
+{
+  "pipeline_fingerprint": "6e2e784bd04377e1",
+  "qc_config": {
+    "recovery_floor": 0.2,
+    "max_condition_number": 10.0,
+    "min_total_activity_snr": 3.0,
+    "require_purity_pass": true
+  },
+  "decision_config": {
+    "negligible_at_or_below": 0.1,
+    "meaningful_at_or_above": 0.3
+  },
+  "bias": {
+    "1.0": {
+      "f_true": 0.25,
+      "naive_mean": 0.3402779438701131,
+      "naive_bias": 0.09027794387011312,
+      "corrected_mean": 0.2501818345429727,
+      "corrected_bias": 0.00018183454297271417
+    },
+    "0.7": {
+      "f_true": 0.25,
+      "naive_mean": 0.29298337264556734,
+      "naive_bias": 0.04298337264556734,
+      "corrected_mean": 0.2536357147637217,
+      "corrected_bias": 0.003635714763721709
+    },
+    "0.5": {
+      "f_true": 0.25,
+      "naive_mean": 0.2534582787865843,
+      "naive_bias": 0.003458278786584279,
+      "corrected_mean": 0.24749854599913598,
+      "corrected_bias": -0.0025014540008640174
+    },
+    "0.3": {
+      "f_true": 0.25,
+      "naive_mean": 0.21195850629530977,
+      "naive_bias": -0.03804149370469023,
+      "corrected_mean": 0.24207654173103788,
+      "corrected_bias": -0.007923458268962125
+    }
+  },
+  "coverage": {
+    "n_sim_valid": 200,
+    "f_true": 0.25,
+    "coverage_calibration_aware": 0.94,
+    "coverage_ignoring_calibration": 0.745,
+    "target": 0.95
+  },
+  "abstention": {
+    "clean_meaningful": {
+      "f_true": 0.5,
+      "decision": "MEANINGFUL_EV_CONTRIBUTION",
+      "qc_passed": true,
+      "qc_flags": [],
+      "f_ev_point": 0.44961090795891834,
+      "ci": {
+        "ci_lo": 0.3600989370335206,
+        "ci_hi": 0.5366571989896814,
+        "ci_width": 0.17655826195616087,
+        "n_valid_boot": 800
+      }
+    },
+    "clean_negligible": {
+      "f_true": 0.03,
+      "decision": "NEGLIGIBLE_EV_CONTRIBUTION",
+      "qc_passed": true,
+      "qc_flags": [],
+      "f_ev_point": 0.0283047196387759,
+      "ci": {
+        "ci_lo": 0.0,
+        "ci_hi": 0.07801683246674988,
+        "ci_width": 0.07801683246674988,
+        "n_valid_boot": 800
+      }
+    },
+    "ambiguous_midband": {
+      "f_true": 0.25,
+      "decision": "INTERMEDIATE_EV_CONTRIBUTION",
+      "qc_passed": true,
+      "qc_flags": [],
+      "f_ev_point": 0.20143435758915482,
+      "ci": {
+        "ci_lo": 0.14221045452372988,
+        "ci_hi": 0.2711098837864123,
+        "ci_width": 0.12889942926268244,
+        "n_valid_boot": 800
+      }
+    },
+    "ill_conditioned": {
+      "f_true": 0.25,
+      "decision": "ABSTAIN_QC_FAIL",
+      "qc_passed": false,
+      "qc_flags": [
+        "ill_conditioned_calibration: cond(R)=50.2 (max 10.0) -> f_EV not identifiable"
+      ],
+      "f_ev_point": null,
+      "ci": null
+    },
+    "recovery_too_low": {
+      "f_true": 0.25,
+      "decision": "ABSTAIN_QC_FAIL",
+      "qc_passed": false,
+      "qc_flags": [
+        "recovery_below_floor: rec_ev=0.08 rec_sup=0.82 (floor 0.2)",
+        "ill_conditioned_calibration: cond(R)=11.8 (max 10.0) -> f_EV not identifiable"
+      ],
+      "f_ev_point": null,
+      "ci": null
+    },
+    "purity_failed": {
+      "f_true": 0.25,
+      "decision": "ABSTAIN_QC_FAIL",
+      "qc_passed": false,
+      "qc_flags": [
+        "purity_gate_failed: external MISEV purity/particle:protein check not passed"
+      ],
+      "f_ev_point": null,
+      "ci": null
+    }
+  },
+  "locked_checks": {
+    "unbiasedness": true,
+    "coverage": true,
+    "abstention": true,
+    "all_pass": true
+  }
+}

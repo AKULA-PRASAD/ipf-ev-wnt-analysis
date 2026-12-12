@@ -1,0 +1,464 @@
+{
+  "true_world": {
+    "q": 100.0,
+    "c": 10.0,
+    "kup": 0.001,
+    "eta": 0.1,
+    "gsurf": 2.0
+  },
+  "note": "surface set equal to delivery at truth (hard separation case)",
+  "identifiability": {
+    "readout_only_eta_ci_factor_fim": Infinity,
+    "readout_only_eta_ci_factor_profile": Infinity,
+    "no_eta_reporter_eta_ci_factor_fim": Infinity,
+    "no_eta_reporter_eta_ci_factor_profile": Infinity,
+    "frontier": {
+      "cv_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.3,
+        0.5,
+        0.7
+      ],
+      "snr_grid": [
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0,
+        100.0
+      ],
+      "eta_ci_factor": [
+        [
+          2.0800546056588862,
+          1.5945209144726633,
+          1.524588981294618,
+          1.5089958280262672,
+          1.505441409429756,
+          1.504293574907319
+        ],
+        [
+          3.661695616615569,
+          1.8967337339884773,
+          1.6494060196433111,
+          1.5918926883612272,
+          1.5785768729810519,
+          1.5742580695635413
+        ],
+        [
+          6.6653215864076,
+          2.349832838249695,
+          1.839306806103608,
+          1.7202393156318685,
+          1.6924321137401026,
+          1.683385720527705
+        ],
+        [
+          12.249508012563648,
+          2.9606204310678654,
+          2.086112752127722,
+          1.8876150983090556,
+          1.8412815772556996,
+          1.826197339587617
+        ],
+        [
+          41.787054563509265,
+          4.797044504563109,
+          2.7514819236110335,
+          2.3308003333655636,
+          2.2344570665673156,
+          2.2032123966090245
+        ],
+        [
+          492.24786382361503,
+          12.942717540563791,
+          4.972315625448609,
+          3.7059115475927347,
+          3.434462884764561,
+          3.347892772020695
+        ],
+        [
+          5825.920082943398,
+          35.30806766629075,
+          9.137143777056151,
+          6.008832144782552,
+          5.387946984165774,
+          5.193902908467616
+        ]
+      ],
+      "n_rep": 3
+    },
+    "replicate_sweep": {
+      "cv": 0.3,
+      "snr": 3.0,
+      "n_grid": [
+        1,
+        3,
+        5,
+        10,
+        20,
+        50
+      ],
+      "eta_ci_factor": [
+        5.275719928645386,
+        2.7514819236110335,
+        2.2756509355573504,
+        1.9043137884536607,
+        1.7043394971219867,
+        1.5742402998474694
+      ]
+    },
+    "profile_verification": {
+      "clean_reporter": {
+        "cv": 0.1,
+        "snr": 30.0,
+        "n": 3,
+        "eta_ci_factor_fim": 1.5785768729810519,
+        "eta_ci_factor_profile": 1.0
+      },
+      "mid_reporter": {
+        "cv": 0.3,
+        "snr": 3.0,
+        "n": 10,
+        "eta_ci_factor_fim": 1.9043137884536607,
+        "eta_ci_factor_profile": 1.5848931924611134
+      },
+      "near_background": {
+        "cv": 0.5,
+        "snr": 0.3,
+        "n": 10,
+        "eta_ci_factor_fim": 30.29933753704536,
+        "eta_ci_factor_profile": 25.118864315095824
+      }
+    }
+  },
+  "world_c": {
+    "arm_cv": 0.15,
+    "n_trials": 400,
+    "p_null": 0.15,
+    "note": "efficiency unknown & variable; classify by which arm drops",
+    "grid": {
+      "eff0.3_n3": {
+        "efficiency": 0.3,
+        "n": 3,
+        "accuracy": {
+          "delivery": 0.3175,
+          "surface": 0.3025,
+          "mixed": 0.1075
+        },
+        "mean_accuracy": 0.24250000000000002
+      },
+      "eff0.3_n5": {
+        "efficiency": 0.3,
+        "n": 5,
+        "accuracy": {
+          "delivery": 0.485,
+          "surface": 0.5175,
+          "mixed": 0.1425
+        },
+        "mean_accuracy": 0.38166666666666665
+      },
+      "eff0.3_n10": {
+        "efficiency": 0.3,
+        "n": 10,
+        "accuracy": {
+          "delivery": 0.8,
+          "surface": 0.81,
+          "mixed": 0.31
+        },
+        "mean_accuracy": 0.64
+      },
+      "eff0.3_n20": {
+        "efficiency": 0.3,
+        "n": 20,
+        "accuracy": {
+          "delivery": 0.9675,
+          "surface": 0.965,
+          "mixed": 0.6875
+        },
+        "mean_accuracy": 0.8733333333333334
+      },
+      "eff0.5_n3": {
+        "efficiency": 0.5,
+        "n": 3,
+        "accuracy": {
+          "delivery": 0.4825,
+          "surface": 0.4725,
+          "mixed": 0.2225
+        },
+        "mean_accuracy": 0.3925
+      },
+      "eff0.5_n5": {
+        "efficiency": 0.5,
+        "n": 5,
+        "accuracy": {
+          "delivery": 0.695,
+          "surface": 0.715,
+          "mixed": 0.4025
+        },
+        "mean_accuracy": 0.6041666666666666
+      },
+      "eff0.5_n10": {
+        "efficiency": 0.5,
+        "n": 10,
+        "accuracy": {
+          "delivery": 0.9425,
+          "surface": 0.935,
+          "mixed": 0.74
+        },
+        "mean_accuracy": 0.8724999999999999
+      },
+      "eff0.5_n20": {
+        "efficiency": 0.5,
+        "n": 20,
+        "accuracy": {
+          "delivery": 0.975,
+          "surface": 0.9625,
+          "mixed": 0.9775
+        },
+        "mean_accuracy": 0.9716666666666667
+      },
+      "eff0.7_n3": {
+        "efficiency": 0.7,
+        "n": 3,
+        "accuracy": {
+          "delivery": 0.5975,
+          "surface": 0.545,
+          "mixed": 0.3775
+        },
+        "mean_accuracy": 0.5066666666666667
+      },
+      "eff0.7_n5": {
+        "efficiency": 0.7,
+        "n": 5,
+        "accuracy": {
+          "delivery": 0.7775,
+          "surface": 0.805,
+          "mixed": 0.59
+        },
+        "mean_accuracy": 0.7241666666666666
+      },
+      "eff0.7_n10": {
+        "efficiency": 0.7,
+        "n": 10,
+        "accuracy": {
+          "delivery": 0.955,
+          "surface": 0.9575,
+          "mixed": 0.9475
+        },
+        "mean_accuracy": 0.9533333333333335
+      },
+      "eff0.7_n20": {
+        "efficiency": 0.7,
+        "n": 20,
+        "accuracy": {
+          "delivery": 0.975,
+          "surface": 0.965,
+          "mixed": 1.0
+        },
+        "mean_accuracy": 0.98
+      },
+      "eff0.9_n3": {
+        "efficiency": 0.9,
+        "n": 3,
+        "accuracy": {
+          "delivery": 0.6275,
+          "surface": 0.6025,
+          "mixed": 0.4925
+        },
+        "mean_accuracy": 0.5741666666666666
+      },
+      "eff0.9_n5": {
+        "efficiency": 0.9,
+        "n": 5,
+        "accuracy": {
+          "delivery": 0.8825,
+          "surface": 0.86,
+          "mixed": 0.74
+        },
+        "mean_accuracy": 0.8275
+      },
+      "eff0.9_n10": {
+        "efficiency": 0.9,
+        "n": 10,
+        "accuracy": {
+          "delivery": 0.9725,
+          "surface": 0.975,
+          "mixed": 0.9875
+        },
+        "mean_accuracy": 0.9783333333333334
+      },
+      "eff0.9_n20": {
+        "efficiency": 0.9,
+        "n": 20,
+        "accuracy": {
+          "delivery": 0.975,
+          "surface": 0.9825,
+          "mixed": 1.0
+        },
+        "mean_accuracy": 0.9858333333333333
+      }
+    }
+  },
+  "verdict": {
+    "identifiability_GO": true,
+    "identifiability_go_cells_(cv<=0.3,snr>=3,ci<3x)": [
+      {
+        "cv": 0.05,
+        "snr": 3.0,
+        "eta_ci_factor": 1.524588981294618
+      },
+      {
+        "cv": 0.05,
+        "snr": 10.0,
+        "eta_ci_factor": 1.5089958280262672
+      },
+      {
+        "cv": 0.05,
+        "snr": 30.0,
+        "eta_ci_factor": 1.505441409429756
+      },
+      {
+        "cv": 0.05,
+        "snr": 100.0,
+        "eta_ci_factor": 1.504293574907319
+      },
+      {
+        "cv": 0.1,
+        "snr": 3.0,
+        "eta_ci_factor": 1.6494060196433111
+      },
+      {
+        "cv": 0.1,
+        "snr": 10.0,
+        "eta_ci_factor": 1.5918926883612272
+      },
+      {
+        "cv": 0.1,
+        "snr": 30.0,
+        "eta_ci_factor": 1.5785768729810519
+      },
+      {
+        "cv": 0.1,
+        "snr": 100.0,
+        "eta_ci_factor": 1.5742580695635413
+      },
+      {
+        "cv": 0.15,
+        "snr": 3.0,
+        "eta_ci_factor": 1.839306806103608
+      },
+      {
+        "cv": 0.15,
+        "snr": 10.0,
+        "eta_ci_factor": 1.7202393156318685
+      },
+      {
+        "cv": 0.15,
+        "snr": 30.0,
+        "eta_ci_factor": 1.6924321137401026
+      },
+      {
+        "cv": 0.15,
+        "snr": 100.0,
+        "eta_ci_factor": 1.683385720527705
+      },
+      {
+        "cv": 0.2,
+        "snr": 3.0,
+        "eta_ci_factor": 2.086112752127722
+      },
+      {
+        "cv": 0.2,
+        "snr": 10.0,
+        "eta_ci_factor": 1.8876150983090556
+      },
+      {
+        "cv": 0.2,
+        "snr": 30.0,
+        "eta_ci_factor": 1.8412815772556996
+      },
+      {
+        "cv": 0.2,
+        "snr": 100.0,
+        "eta_ci_factor": 1.826197339587617
+      },
+      {
+        "cv": 0.3,
+        "snr": 3.0,
+        "eta_ci_factor": 2.7514819236110335
+      },
+      {
+        "cv": 0.3,
+        "snr": 10.0,
+        "eta_ci_factor": 2.3308003333655636
+      },
+      {
+        "cv": 0.3,
+        "snr": 30.0,
+        "eta_ci_factor": 2.2344570665673156
+      },
+      {
+        "cv": 0.3,
+        "snr": 100.0,
+        "eta_ci_factor": 2.2032123966090245
+      }
+    ],
+    "world_c_GO": true,
+    "world_c_go_cells_(eff<=0.7,n<=20,acc>=0.8)": [
+      {
+        "efficiency": 0.3,
+        "n": 20,
+        "accuracy": {
+          "delivery": 0.9675,
+          "surface": 0.965,
+          "mixed": 0.6875
+        },
+        "mean_accuracy": 0.8733333333333334
+      },
+      {
+        "efficiency": 0.5,
+        "n": 10,
+        "accuracy": {
+          "delivery": 0.9425,
+          "surface": 0.935,
+          "mixed": 0.74
+        },
+        "mean_accuracy": 0.8724999999999999
+      },
+      {
+        "efficiency": 0.5,
+        "n": 20,
+        "accuracy": {
+          "delivery": 0.975,
+          "surface": 0.9625,
+          "mixed": 0.9775
+        },
+        "mean_accuracy": 0.9716666666666667
+      },
+      {
+        "efficiency": 0.7,
+        "n": 10,
+        "accuracy": {
+          "delivery": 0.955,
+          "surface": 0.9575,
+          "mixed": 0.9475
+        },
+        "mean_accuracy": 0.9533333333333335
+      },
+      {
+        "efficiency": 0.7,
+        "n": 20,
+        "accuracy": {
+          "delivery": 0.975,
+          "surface": 0.965,
+          "mixed": 1.0
+        },
+        "mean_accuracy": 0.98
+      }
+    ],
+    "overall": "GO"
+  }
+}

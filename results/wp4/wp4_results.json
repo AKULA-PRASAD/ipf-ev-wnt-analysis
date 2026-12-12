@@ -1,0 +1,236 @@
+{
+  "T1_coupled": {
+    "detail": {
+      "AT2_frac": {
+        "control": 0.425,
+        "ipf": 0.073,
+        "delta": -0.352,
+        "dir": "down",
+        "target": "down",
+        "match": true
+      },
+      "AB_frac": {
+        "control": 0.022,
+        "ipf": 0.586,
+        "delta": 0.564,
+        "dir": "up",
+        "target": "up",
+        "match": true
+      },
+      "AT1_frac": {
+        "control": 0.507,
+        "ipf": 0.211,
+        "delta": -0.296,
+        "dir": "down",
+        "target": "down",
+        "match": true
+      },
+      "MyoF_frac": {
+        "control": 0.092,
+        "ipf": 0.586,
+        "delta": 0.494,
+        "dir": "up",
+        "target": "up",
+        "match": true
+      }
+    },
+    "n_match": 4,
+    "n_targets": 4
+  },
+  "T1_nocoupling": {
+    "detail": {
+      "AT2_frac": {
+        "control": 0.507,
+        "ipf": 0.095,
+        "delta": -0.412,
+        "dir": "down",
+        "target": "down",
+        "match": true
+      },
+      "AB_frac": {
+        "control": 0.013,
+        "ipf": 0.518,
+        "delta": 0.504,
+        "dir": "up",
+        "target": "up",
+        "match": true
+      },
+      "AT1_frac": {
+        "control": 0.444,
+        "ipf": 0.256,
+        "delta": -0.188,
+        "dir": "down",
+        "target": "down",
+        "match": true
+      },
+      "MyoF_frac": {
+        "control": 0.091,
+        "ipf": 0.6,
+        "delta": 0.509,
+        "dir": "up",
+        "target": "up",
+        "match": true
+      }
+    },
+    "n_match": 4,
+    "n_targets": 4
+  },
+  "T1b_emergence": {
+    "max_dAB_dI_coupled": 0.663,
+    "max_dAB_dI_nocoupling": 0.468,
+    "hysteresis_coupled": {
+      "ab_low_from_below": 0.022,
+      "ab_low_from_above": 0.022,
+      "hysteresis_gap": 0.0,
+      "bistable": false
+    },
+    "hysteresis_nocoupling": {
+      "ab_low_from_below": 0.013,
+      "ab_low_from_above": 0.013,
+      "hysteresis_gap": -0.0,
+      "bistable": false
+    }
+  },
+  "identifiability": {
+    "n_params": 29,
+    "n_outputs": 8,
+    "rank": 7,
+    "singular_values": [
+      2.8716,
+      1.5783,
+      1.4182,
+      0.5038,
+      0.4772,
+      0.1578,
+      0.0857,
+      0.0
+    ],
+    "identifiable_fraction": 0.24
+  },
+  "T2_perturbations": [
+    {
+      "perturbation": "P1 up injury/TGFb",
+      "held_out": false,
+      "readout": "AB_frac",
+      "expected": "up",
+      "observed": "up",
+      "rel_change": 0.256,
+      "match": true
+    },
+    {
+      "perturbation": "P1 up injury/TGFb",
+      "held_out": false,
+      "readout": "MyoF_frac",
+      "expected": "up",
+      "observed": "up",
+      "rel_change": 0.233,
+      "match": true
+    },
+    {
+      "perturbation": "P1 up injury/TGFb",
+      "held_out": false,
+      "readout": "AT1_frac",
+      "expected": "down",
+      "observed": "down",
+      "rel_change": -0.497,
+      "match": true
+    },
+    {
+      "perturbation": "P2 up resolution r0",
+      "held_out": false,
+      "readout": "AB_frac",
+      "expected": "down",
+      "observed": "down",
+      "rel_change": -0.325,
+      "match": true
+    },
+    {
+      "perturbation": "P2 up resolution r0",
+      "held_out": false,
+      "readout": "ECM",
+      "expected": "down",
+      "observed": "abstain",
+      "rel_change": -0.014,
+      "match": false
+    },
+    {
+      "perturbation": "P3 macrophage depletion",
+      "held_out": false,
+      "readout": "MyoF_frac",
+      "expected": "down",
+      "observed": "down",
+      "rel_change": -0.029,
+      "match": true
+    },
+    {
+      "perturbation": "P3 macrophage depletion",
+      "held_out": false,
+      "readout": "ECM",
+      "expected": "down",
+      "observed": "down",
+      "rel_change": -0.029,
+      "match": true
+    },
+    {
+      "perturbation": "P4 anti-fibrotic (down k_myo)",
+      "held_out": true,
+      "readout": "MyoF_frac",
+      "expected": "down",
+      "observed": "down",
+      "rel_change": -0.502,
+      "match": true
+    },
+    {
+      "perturbation": "P4 anti-fibrotic (down k_myo)",
+      "held_out": true,
+      "readout": "ECM",
+      "expected": "down",
+      "observed": "down",
+      "rel_change": -0.502,
+      "match": true
+    },
+    {
+      "perturbation": "P5 up AT2 senescence (down p_at2)",
+      "held_out": true,
+      "readout": "AB_frac",
+      "expected": "up",
+      "observed": "abstain",
+      "rel_change": -0.004,
+      "match": false
+    },
+    {
+      "perturbation": "P5 up AT2 senescence (down p_at2)",
+      "held_out": true,
+      "readout": "AT1_frac",
+      "expected": "down",
+      "observed": "abstain",
+      "rel_change": 0.01,
+      "match": false
+    },
+    {
+      "perturbation": "P6 block AB->S (bS_ab=0)",
+      "held_out": true,
+      "readout": "MyoF_frac",
+      "expected": "down",
+      "observed": "down",
+      "rel_change": -0.04,
+      "match": true
+    },
+    {
+      "perturbation": "P6 block AB->S (bS_ab=0)",
+      "held_out": true,
+      "readout": "ECM",
+      "expected": "down",
+      "observed": "down",
+      "rel_change": -0.04,
+      "match": true
+    }
+  ],
+  "T2_summary": {
+    "matched": 10,
+    "total": 13,
+    "held_out_matched": 4,
+    "held_out_total": 6,
+    "random_baseline": 0.5
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "delivery_only_readout": {
+    "sensitivity_of_logy_to_[q,c,kup,eta]": [
+      1.0,
+      1.0,
+      0.9090909090909091,
+      1.0
+    ],
+    "interpretation": "all four equal to 1 -> y depends only on the product q*c*kup*eta; the three independent directions that preserve that product are unidentifiable. Worlds A and B are two points on this 3-manifold."
+  },
+  "ladder": [
+    {
+      "observables": [
+        "y"
+      ],
+      "label": "readout only (worlds A/B/C indistinguishable)",
+      "rank_identifiable": 1,
+      "n_params": 5,
+      "unidentifiable_dims": 4,
+      "null_space_relations": [
+        "-0.505*dln(q) +0.832*dln(c) -0.157*dln(kup) -0.168*dln(eta) -0.0042*dln(gsurf) = 0",
+        "-0.471*dln(q) -0.157*dln(c) +0.854*dln(kup) -0.157*dln(eta) -0.00392*dln(gsurf) = 0",
+        "-0.505*dln(q) -0.168*dln(c) -0.157*dln(kup) +0.832*dln(eta) -0.0042*dln(gsurf) = 0",
+        "-0.0126*dln(q) -0.0042*dln(c) -0.00392*dln(kup) -0.0042*dln(eta) +1*dln(gsurf) = 0"
+      ]
+    },
+    {
+      "observables": [
+        "y",
+        "E"
+      ],
+      "label": "readout + EV concentration (pins the release group)",
+      "rank_identifiable": 2,
+      "n_params": 5,
+      "unidentifiable_dims": 3,
+      "null_space_relations": [
+        "+0.0704*dln(q) -0.596*dln(c) +0.775*dln(kup) -0.198*dln(eta) -0.00494*dln(gsurf) = 0",
+        "-0.0207*dln(q) -0.562*dln(c) -0.228*dln(kup) +0.795*dln(eta) -0.00512*dln(gsurf) = 0",
+        "-0.000517*dln(q) -0.014*dln(c) -0.00569*dln(kup) -0.00512*dln(eta) +1*dln(gsurf) = 0"
+      ]
+    },
+    {
+      "observables": [
+        "y",
+        "E",
+        "c"
+      ],
+      "label": "+ single-particle cargo",
+      "rank_identifiable": 3,
+      "n_params": 5,
+      "unidentifiable_dims": 2,
+      "null_space_relations": [
+        "-0.0633*dln(q) -0.697*dln(kup) +0.714*dln(eta) -0.00714*dln(gsurf) = 0",
+        "-0.00158*dln(q) -0.0174*dln(kup) -0.00714*dln(eta) +1*dln(gsurf) = 0"
+      ]
+    },
+    {
+      "observables": [
+        "y",
+        "E",
+        "c",
+        "kup"
+      ],
+      "label": "+ uptake kinetics",
+      "rank_identifiable": 4,
+      "n_params": 5,
+      "unidentifiable_dims": 1,
+      "null_space_relations": [
+        "-0.025*dln(eta) +1*dln(gsurf) = 0"
+      ]
+    },
+    {
+      "observables": [
+        "y",
+        "E",
+        "c",
+        "kup",
+        "eta"
+      ],
+      "label": "+ cytosolic-delivery reporter (full)",
+      "rank_identifiable": 5,
+      "n_params": 5,
+      "unidentifiable_dims": 0,
+      "null_space_relations": []
+    }
+  ],
+  "world_C_confound": {
+    "readout_only_rank": 1,
+    "statement": "With readout only, rank=1 of 5. The delivery product (eta*c*kup*q) and the surface gain (gsurf) both raise y the same way: no measurement of y, at any precision, attributes the response to cytosolic delivery versus surface engagement. Distinguishing world C requires a channel-separating PERTURBATION, not a better readout."
+  }
+}

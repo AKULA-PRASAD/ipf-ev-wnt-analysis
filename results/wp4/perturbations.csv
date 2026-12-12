@@ -1,0 +1,14 @@
+perturbation,held_out,readout,expected,observed,rel_change,match
+P1 up injury/TGFb,False,AB_frac,up,up,0.256,True
+P1 up injury/TGFb,False,MyoF_frac,up,up,0.233,True
+P1 up injury/TGFb,False,AT1_frac,down,down,-0.497,True
+P2 up resolution r0,False,AB_frac,down,down,-0.325,True
+P2 up resolution r0,False,ECM,down,abstain,-0.014,False
+P3 macrophage depletion,False,MyoF_frac,down,down,-0.029,True
+P3 macrophage depletion,False,ECM,down,down,-0.029,True
+P4 anti-fibrotic (down k_myo),True,MyoF_frac,down,down,-0.502,True
+P4 anti-fibrotic (down k_myo),True,ECM,down,down,-0.502,True
+P5 up AT2 senescence (down p_at2),True,AB_frac,up,abstain,-0.004,False
+P5 up AT2 senescence (down p_at2),True,AT1_frac,down,abstain,0.01,False
+P6 block AB->S (bS_ab=0),True,MyoF_frac,down,down,-0.04,True
+P6 block AB->S (bS_ab=0),True,ECM,down,down,-0.04,True

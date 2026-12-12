@@ -1,0 +1,12 @@
+{
+  "macrophage_profibrotic": {
+    "cross_cohort_settings": 2,
+    "comm_beats_comp": 2,
+    "M2_beats_mean(R2>0)": 0
+  },
+  "myofibroblast_activation": {
+    "cross_cohort_settings": 2,
+    "comm_beats_comp": 1,
+    "M2_beats_mean(R2>0)": 0
+  }
+}

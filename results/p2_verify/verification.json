@@ -1,0 +1,114 @@
+{
+  "cohort": "Reyfman GSE122960",
+  "n_cells_postQC": 57339,
+  "node_counts": {
+    "IPF": {
+      "AT1": 138,
+      "AT2": 4060,
+      "aberrant_basaloid": 118,
+      "Fibroblast": 106,
+      "Myofibroblast": 321,
+      "Macrophage": 6861,
+      "Endothelial": 600,
+      "unassigned": 1576
+    },
+    "control": {
+      "AT1": 598,
+      "AT2": 26679,
+      "aberrant_basaloid": 33,
+      "Fibroblast": 163,
+      "Myofibroblast": 150,
+      "Macrophage": 14553,
+      "Endothelial": 829,
+      "unassigned": 554
+    }
+  },
+  "target": {
+    "ligand": "WNT3A",
+    "sender": "AT1",
+    "receptors": [
+      "FZD3",
+      "LRP6"
+    ],
+    "receiver": "aberrant_basaloid"
+  },
+  "power_caveat": {
+    "WNT3A_overall_IPF": {
+      "detect_frac": 0.003265602322206096,
+      "n_pos": 45,
+      "n": 13780
+    },
+    "WNT3A_overall_control": {
+      "detect_frac": 0.00208912050322551,
+      "n_pos": 91,
+      "n": 43559
+    },
+    "WNT3A_argmax_node_IPF": "aberrant_basaloid",
+    "WNT3A_node_means_IPF": {
+      "AT1": 0.009700000286102295,
+      "AT2": 0.002300000051036477,
+      "aberrant_basaloid": 0.018200000748038292,
+      "Fibroblast": 0.01269999984651804,
+      "Myofibroblast": 0.0,
+      "Macrophage": 0.00039999998989515007,
+      "Endothelial": 0.0
+    },
+    "note": "WNT3A is near the scRNA detection floor in this cohort, so the sender test is power-limited; the negative is real but not a strong refutation."
+  },
+  "tests": {
+    "T1_sender_WNT3A_AT1": {
+      "n_AT1_IPF": 138,
+      "WNT3A_spec_AT1_IPF": 0.22297953069210052,
+      "WNT3A_null_p_IPF": 0.28903654485049834,
+      "WNT3A_detect_frac_AT1_IPF": 0.014492753623188406,
+      "WNT3A_spec_AT1_control": 0.8140818476676941,
+      "WNT3A_mean_AT1_IPF": 0.009657155722379684,
+      "WNT3A_mean_AT1_control": 0.09787888824939728,
+      "AT1_specific_and_beats_null": false
+    },
+    "T2_receiver_FZD3_LRP6_basaloid": {
+      "n_basaloid_IPF": 118,
+      "abstain": false,
+      "FZD3": {
+        "detect_frac_basaloid_IPF": 0.11864406779661017,
+        "spec_basaloid_IPF": 0.23623991012573242,
+        "null_p_IPF": 0.33554817275747506
+      },
+      "LRP6": {
+        "detect_frac_basaloid_IPF": 0.1016949152542373,
+        "spec_basaloid_IPF": 0.15552286803722382,
+        "null_p_IPF": 0.654485049833887
+      }
+    },
+    "T3_IPF_rewiring": {
+      "basaloid_count_IPF": 118,
+      "basaloid_count_control": 33,
+      "basaloid_IPF_enriched": true,
+      "WNT3A_AT1_IPF_vs_control_mean": [
+        0.009657155722379684,
+        0.09787888824939728
+      ],
+      "WNT3A_AT1_up_in_IPF": false
+    }
+  },
+  "controls": {
+    "positive_AGER_AT1": {
+      "spec": 0.7897153496742249,
+      "null_p": 0.006644518272425249
+    },
+    "positive_SFTPC_AT2": {
+      "spec": 0.4792666733264923,
+      "null_p": 0.006644518272425249
+    },
+    "negative_ACTB_AT1": {
+      "spec": 0.1425890475511551,
+      "null_p": 0.3588039867109635
+    }
+  },
+  "verdict": {
+    "verdict": "FAILS_sender",
+    "sender_ok": false,
+    "receiver": "detected",
+    "rewiring_ok": false
+  }
+}

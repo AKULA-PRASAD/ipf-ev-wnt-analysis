@@ -1,0 +1,87 @@
+{
+  "unknowns": 5,
+  "identifiable_from_readout_alone": 1,
+  "independent_assays_required": 4,
+  "rank_ladder": [
+    {
+      "observables": [
+        "y"
+      ],
+      "identifiable": 1
+    },
+    {
+      "observables": [
+        "y",
+        "E"
+      ],
+      "identifiable": 2
+    },
+    {
+      "observables": [
+        "y",
+        "E",
+        "c"
+      ],
+      "identifiable": 3
+    },
+    {
+      "observables": [
+        "y",
+        "E",
+        "c",
+        "kup"
+      ],
+      "identifiable": 4
+    },
+    {
+      "observables": [
+        "y",
+        "E",
+        "c",
+        "kup",
+        "eta"
+      ],
+      "identifiable": 5
+    }
+  ],
+  "assays": [
+    {
+      "parameter": "q  (EV release per cell)",
+      "assay": "Donor EV-release quantification",
+      "method": "Nanoparticle tracking analysis (NTA) / tunable resistive pulse sensing on conditioned medium, normalised per donor cell",
+      "pins_direction": "release magnitude",
+      "note": "Also obtainable as the EV concentration E in the niche fluid (e.g. BALF NTA), which fixes the same release group given known volume and clearance."
+    },
+    {
+      "parameter": "c  (cargo copies per particle)",
+      "assay": "Single-particle cargo quantification",
+      "method": "Single-molecule / digital counting of the candidate cargo per vesicle (e.g. single-EV RNA/protein counting, ddPCR on size-sorted fractions)",
+      "pins_direction": "loading magnitude",
+      "note": "For miRNA cargo the plausibility filter (Chevillet ~0.008 copies/exosome) already predicts this will be small; measuring c either confirms infeasibility or identifies the rare loaded subpopulation."
+    },
+    {
+      "parameter": "kup (uptake coefficient)",
+      "assay": "Labelled-EV uptake kinetics",
+      "method": "Fluorescent/lipid-labelled EVs added to recipient cells; time-resolved internalised-particle counting per recipient cell",
+      "pins_direction": "uptake magnitude",
+      "note": "Label-transfer artefacts (free dye, surface sticking) must be controlled; this assay measures uptake, NOT functional delivery."
+    },
+    {
+      "parameter": "eta (functional cytosolic delivery)",
+      "assay": "Functional cytosolic-delivery reporter  [THE PIVOTAL ASSAY]",
+      "method": "A reporter that fires only on FUNCTIONAL cargo release into the cytosol -- a validated functional-transfer design, e.g. a cytosolic luciferase content-release assay (Bonsergent et al. 2021, Nat Commun, Lavieu group) or a Cre / 'Traffic-Light' functional-transfer reporter (CROSS-FIRE; VSV-G + CD63-Cre, El Andaloussi / Vader groups), ideally with a fusogen-positive (VSV-G) control arm.",
+      "pins_direction": "delivery efficiency AND, with the readout, the surface gain gsurf",
+      "note": "This is the one measurement that no other assay substitutes for. The structural analysis shows the LAST unidentifiable pair, after q, c and kup are known, is (eta vs gsurf): delivery efficiency versus the surface route. Only a functional cytosolic-delivery reporter breaks it. CAVEAT: a simple CD63-NanoLuc membrane tag is NOT reliable here -- its cytosolic signal is ~background (Bonsergent 2021) and cargo release from CD63-EVs is contested (bioRxiv 2025); use a validated functional-transfer readout."
+    }
+  ],
+  "world_C_perturbation": {
+    "requirement": "Channel-separating perturbation (not a measurement)",
+    "why": "With readout only, rank=1 of 5. The delivery product (eta*c*kup*q) and the surface gain (gsurf) both raise y the same way: no measurement of y, at any precision, attributes the response to cytosolic delivery versus surface engagement. Distinguishing world C requires a channel-separating PERTURBATION, not a better readout.",
+    "design": [
+      "EV depletion arm (remove vesicles; soluble/surface ligands retained) ",
+      "Cargo neutralisation arm (vesicles present, cargo function blocked) ",
+      "Surface-receptor blockade arm (block the candidate surface receptor) "
+    ],
+    "logic": "If the readout survives EV depletion but falls under surface-receptor blockade, the response is world C (surface), not cytosolic delivery. If it falls under EV depletion and cargo neutralisation but not receptor blockade, delivery is implicated. The arms dissociate the routes that no steady-state readout can."
+  }
+}

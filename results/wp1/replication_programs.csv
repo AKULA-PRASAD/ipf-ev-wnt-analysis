@@ -1,0 +1,5 @@
+program,hab_program,n_sig_genes,adams_gene_coverage,hab_dir,hab_p,adams_dir,adams_p,direction_replicates
+AT2_program,Epithelial_P6,24,1.0,down_in_IPF,0.02435034581159542,down_in_IPF,7.91599177318858e-06,True
+Aberrant_program,Epithelial_P4,29,1.0,up_in_IPF,0.08170219650495547,down_in_IPF,0.3392128646373749,False
+Fibrotic_ECM,Mesenchymal_P4,30,1.0,down_in_IPF,0.7277059387577536,up_in_IPF,0.454292356967926,False
+Myofibroblast_prog,Mesenchymal_P2,22,1.0,up_in_IPF,0.659193864409487,down_in_IPF,0.7276834845542908,False

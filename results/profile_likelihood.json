@@ -1,0 +1,32 @@
+{
+  "nll_min": 1.5977755805005476,
+  "sigma_log": 0.05,
+  "n_conditions": 12,
+  "regime": "kup*Nr << kclear (exact degeneracy)",
+  "profiles": {
+    "q": {
+      "max_delta_nll_over_4_decades": 1.2723155862204294e-13,
+      "identifiable_at_95pct": false
+    },
+    "c": {
+      "max_delta_nll_over_4_decades": 9.992007221626409e-14,
+      "identifiable_at_95pct": false
+    },
+    "kup": {
+      "max_delta_nll_over_4_decades": 1.2789769243681803e-13,
+      "identifiable_at_95pct": false
+    },
+    "eta": {
+      "max_delta_nll_over_4_decades": 1.1590728377086634e-13,
+      "identifiable_at_95pct": false
+    },
+    "product_q*c*kup*eta": {
+      "max_delta_nll_over_4_decades": 50939.914080401824,
+      "identifiable_at_95pct": true
+    }
+  },
+  "q_profile_after_EV_assay": {
+    "max_delta_nll_over_4_decades": 1167.3008327799303,
+    "identifiable_at_95pct": true
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "pipeline_fingerprint": "308e17c87b93f327",
+  "qc_config": {
+    "min_ligand_neutral_drop": 0.5,
+    "min_receptor_block_drop": 0.5,
+    "depletion_eff_floor": 0.3,
+    "min_baseline_snr": 3.0
+  },
+  "decision_config": {
+    "negligible_at_or_below": 0.1,
+    "meaningful_at_or_above": 0.3
+  },
+  "bias": {
+    "0.8": {
+      "f_true": 0.3,
+      "naive_mean": 0.24398767201014096,
+      "naive_bias": -0.05601232798985903,
+      "corrected_mean": 0.3050068515289058,
+      "corrected_bias": 0.005006851528905787
+    },
+    "0.5": {
+      "f_true": 0.3,
+      "naive_mean": 0.15092205814426457,
+      "naive_bias": -0.14907794185573542,
+      "corrected_mean": 0.3033040261081953,
+      "corrected_bias": 0.0033040261081953015
+    },
+    "0.35": {
+      "f_true": 0.3,
+      "naive_mean": 0.10882811200500736,
+      "naive_bias": -0.19117188799499263,
+      "corrected_mean": 0.3148820457894602,
+      "corrected_bias": 0.01488204578946023
+    }
+  },
+  "coverage": {
+    "n_sim_valid": 200,
+    "f_true": 0.3,
+    "coverage_calibration_aware": 0.93,
+    "coverage_ignoring_depcal": 0.9,
+    "target": 0.95
+  },
+  "abstention": {
+    "clean_meaningful": {
+      "decision": "MEANINGFUL_EV_DEPENDENCE",
+      "qc_passed": true,
+      "qc_flags": [],
+      "f_ev_causal": 0.5814010939685831
+    },
+    "clean_negligible": {
+      "decision": "NEGLIGIBLE_EV_DEPENDENCE",
+      "qc_passed": true,
+      "qc_flags": [],
+      "f_ev_causal": 0.0
+    },
+    "not_ligand_dependent": {
+      "decision": "ABSTAIN_QC_FAIL",
+      "qc_passed": false,
+      "qc_flags": [
+        "not_ligand_dependent: neutralization drop 0.10 < 0.5 (reporter response is not WNT-driven)"
+      ],
+      "f_ev_causal": null
+    },
+    "depletion_too_weak": {
+      "decision": "ABSTAIN_QC_FAIL",
+      "qc_passed": false,
+      "qc_flags": [
+        "depletion_too_weak: measured d 0.17 < 0.3 (correction by 1/d is unstable)"
+      ],
+      "f_ev_causal": null
+    }
+  },
+  "concordance": {
+    "f_true": 0.3,
+    "perturbation": {
+      "pipeline": "ev_vs_soluble_perturbation v1.0.0",
+      "fingerprint": "308e17c87b93f327",
+      "measured_depletion_efficiency": 0.5895173202782804,
+      "qc_passed": true,
+      "qc_flags": [],
+      "f_ev_causal": 0.28124815691814403,
+      "naive_f_ev_causal": 0.16580065979958958,
+      "ci": {
+        "ci_lo": 0.06964782071173009,
+        "ci_hi": 0.47349943515672027,
+        "ci_width": 0.4038516144449902,
+        "n_valid_boot": 1000
+      },
+      "decision": "INCONCLUSIVE_ABSTAIN",
+      "decision_reason": "CI [0.07,0.47] straddles a boundary",
+      "concordance_with_fractionation": {
+        "overlap": true,
+        "note": "agreement between causal and physical estimates"
+      }
+    },
+    "fractionation": {
+      "pipeline": "ev_fraction_fractionation v1.0.0",
+      "fingerprint": "6e2e784bd04377e1",
+      "qc_passed": true,
+      "qc_flags": [],
+      "recovery_matrix": [
+        [
+          0.7031356488982295,
+          0.10597247211014993
+        ],
+        [
+          0.11597746436061944,
+          0.82999085292606
+        ]
+      ],
+      "f_ev_point": 0.29476058468157723,
+      "ci": {
+        "ci_lo": 0.20700504002632922,
+        "ci_hi": 0.38139972604935685,
+        "ci_width": 0.17439468602302763,
+        "n_valid_boot": 1000
+      },
+      "naive_f_ev_for_reference": 0.3127967061343192,
+      "decision": "INCONCLUSIVE_ABSTAIN",
+      "decision_reason": "CI [0.21,0.38] straddles a decision boundary -> more replicates needed"
+    },
+    "concordance": {
+      "overlap": true,
+      "note": "agreement between causal and physical estimates"
+    }
+  },
+  "locked_checks": {
+    "unbiasedness": true,
+    "coverage": true,
+    "abstention": true,
+    "concordance": true,
+    "all_pass": true
+  }
+}
